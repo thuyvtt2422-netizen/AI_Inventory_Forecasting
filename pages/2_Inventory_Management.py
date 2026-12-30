@@ -4,6 +4,141 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 
+st.markdown("""
+<style>
+/* INVENTORY KPI CARDS */
+.inventory-kpi {
+    padding: 22px 24px;
+    border-radius: 14px;
+    min-height: 115px;
+    border: 1px solid;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.inventory-blue {
+    background: #DCEBFA;
+    border-color: #8DB9E8;
+}
+
+.inventory-green {
+    background: #DDF2E7;
+    border-color: #8BC9A8;
+}
+
+.inventory-orange {
+    background: #FCEBD5;
+    border-color: #E9B875;
+}
+
+.inventory-purple {
+    background: #EDE5F7;
+    border-color: #B99AD9;
+}
+
+.inventory-pink {
+    background: #F9E2E8;
+    border-color: #E5A3B5;
+}
+
+.inventory-kpi-label {
+    color: #40536B;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.inventory-kpi-value {
+    color: #173F65;
+    font-size: 32px;
+    font-weight: 750;
+}
+
+/* ===== TONG THE GIAO DIEN ===== */
+
+/* Nen trang */
+.stApp {
+    background-color: #F1F5F9;
+}
+
+/* Khu vuc noi dung */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1500px;
+}
+
+/* Sidebar xanh navy */
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #102A43 0%,
+        #173F65 100%
+    );
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #F1F5F9 !important;
+}
+
+/* Tieu de */
+h1, h2, h3 {
+    color: #173F65 !important;
+    font-weight: 750 !important;
+}
+
+/* Noi dung */
+.stMarkdown p,
+.stText,
+label {
+    color: #334155;
+}
+
+/* Nut bam */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #174A7E;
+    color: #FFFFFF;
+    border: none;
+}
+
+/* Bang du lieu */
+[data-testid="stDataFrame"] {
+    border: 1px solid #DCE3EC;
+    border-radius: 10px;
+}
+
+/* Khu vuc tai file */
+[data-testid="stFileUploader"] {
+    background: #FFFFFF;
+    border: 1px dashed #93B8DE;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* Duong phan cach */
+hr {
+    border-color: #D5DFEA;
+}
+
+/* Thong bao */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 from utils.data_processing import load_data
 
 st.title("📦 Quản lý hàng tồn kho")
@@ -137,22 +272,34 @@ if uploaded_file is not None:
             col1, col2, col3 = st.columns(3)
 
             with col1:
-                st.metric(
-                    "Tổng số SKU",
-                    latest_data["SKU_ID"].nunique()
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-blue">
+                        <div class="inventory-kpi-label">Tổng số SKU</div>
+                        <div class="inventory-kpi-value">
+                            {latest_data["SKU_ID"].nunique():,}
+                        </div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             with col2:
-                st.metric(
-                    "Tổng tồn kho",
-                    f"{latest_data['Inventory_Level'].sum():,.0f}"
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-green">
+                        <div class="inventory-kpi-label">Tổng tồn kho</div>
+                        <div class="inventory-kpi-value">
+                            {latest_data["Inventory_Level"].sum():,.0f}
+                        </div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             with col3:
-                st.metric(
-                    "Số kho",
-                    latest_data["Warehouse_ID"].nunique()
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-orange">
+                        <div class="inventory-kpi-label">Số kho</div>
+                        <div class="inventory-kpi-value">
+                            {latest_data["Warehouse_ID"].nunique():,}
+                        </div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             # 3. Tinh toan bo sung hang
             st.header("3. Phân tích và đề xuất bổ sung hàng")
@@ -346,36 +493,48 @@ if uploaded_file is not None:
             col4, col5 = st.columns(2)
 
             with col4:
-                st.metric(
-                    "SKU - kho cần bổ sung",
-                    int(items_need_replenishment)
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-purple">
+                        <div class="inventory-kpi-label">SKU - kho cần bổ sung</div>
+                        <div class="inventory-kpi-value">{int(items_need_replenishment):,}</div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             with col5:
-                st.metric(
-                    "Tổng lượng hàng đề xuất",
-                    f"{inventory['Suggested_Order_Quantity'].sum():,.0f}"
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-pink">
+                        <div class="inventory-kpi-label">Tổng lượng hàng đề xuất</div>
+                        <div class="inventory-kpi-value">
+                            {inventory['Suggested_Order_Quantity'].sum():,.0f}
+                        </div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             col6, col7, col8 = st.columns(3)
 
             with col6:
-                st.metric(
-                    "Tỷ lệ cần bổ sung",
-                    f"{replenishment_rate:.2f}%"
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-orange">
+                        <div class="inventory-kpi-label">Tỷ lệ cần bổ sung</div>
+                        <div class="inventory-kpi-value">{replenishment_rate:.2f}%</div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             with col7:
-                st.metric(
-                    "Tổng số SKU - kho",
-                    total_inventory_items
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-blue">
+                        <div class="inventory-kpi-label">Tổng số SKU - kho</div>
+                        <div class="inventory-kpi-value">{total_inventory_items:,}</div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             with col8:
-                st.metric(
-                    "SKU - kho cần bổ sung",
-                    int(items_need_replenishment)
-                )
+                st.markdown(f"""
+                    <div class="inventory-kpi inventory-green">
+                        <div class="inventory-kpi-label">SKU - kho cần bổ sung</div>
+                        <div class="inventory-kpi-value">{int(items_need_replenishment):,}</div>
+                    </div>
+                """, unsafe_allow_html=True)
 
             # 4. Bieu do ton kho
             st.header("4. Biểu đồ tồn kho")
