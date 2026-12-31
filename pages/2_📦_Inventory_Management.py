@@ -148,7 +148,7 @@ st.write(
 
 st.divider()
 
-st.header("1. Tải dữ liệu")
+st.header("⬆️ Tải dữ liệu")
 
 uploaded_file = st.file_uploader(
     "Chọn file supply_chain_dataset1.csv",

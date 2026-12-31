@@ -214,7 +214,7 @@ st.write(
 st.divider()
 
 # Tai du lieu
-st.header("1. Tải dữ liệu")
+st.header("⬆️ Tải dữ liệu")
 
 uploaded_file = st.file_uploader(
     "Chọn file dữ liệu CSV",
