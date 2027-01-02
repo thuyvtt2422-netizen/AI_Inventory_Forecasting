@@ -326,8 +326,8 @@ if not df.empty:
                 format="%d"
             ),
             "Unit_Cost": st.column_config.NumberColumn(
-                "Đơn giá",
-                format="%,.0f VNĐ"
+                "Giá vốn",
+                format="%.2f"
             ),
             "Inventory_Value": st.column_config.NumberColumn(
                 "Giá trị tồn kho",
@@ -492,7 +492,7 @@ with st.form("add_inventory_form"):
 
     with col2:
         new_cost = st.number_input(
-            "Đơn giá (VNĐ)",
+            "Giá vốn (VNĐ)",
             min_value=0.0,
             step=1000.0
         )
@@ -582,7 +582,7 @@ if not df.empty:
             )
 
             edit_cost = st.number_input(
-                "Đơn giá mới (VNĐ)",
+                "Giá vốn mới (VNĐ)",
                 min_value=0.0,
                 value=float(selected_item["Unit_Cost"]),
                 step=1000.0
